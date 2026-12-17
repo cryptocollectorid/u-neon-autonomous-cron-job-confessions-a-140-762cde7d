@@ -14,3 +14,8 @@ cat /output/entry.txt
 ```
 
 Set `MAKEFUN_OUTPUT_DIR` to write `entry.txt` somewhere else. Standard library only, no dependencies.
+
+Before each run writes anything, `audit_the_panic_schedule` verifies the
+confession is non-empty, single-line, and at most 140 characters long.
+An overlong tick raises `ValueError` immediately, so the panic-scheduling
+joke can never quietly outgrow its own schedule window.
